@@ -1,55 +1,45 @@
-# Architecture
+# Architecture · The Potter’s Yard
 
-Celadon is an ES-module library and a separately deployable static gallery. The application does not require a server API, account, secrets, or runtime dependencies. It keeps browser-specific behavior at the edges so the time and validation rules can be exercised in Node without a simulated DOM.
-
-## Module map
-
-| Layer | Entry points | Responsibility |
-|---|---|---|
-| Domain | `components/model.js` | Detent clamping, formatting, time windows, interval parsing, budget and lap calculations |
-| Browser primitives | `components/core.js` | Shadow roots, common tokens, events, cancellation of ticking loops, optional synthesized audio |
-| Instruments | One module per public tag | Input validation, stable accessible controls, interaction and rendering |
-| Gallery | `index.html`, `gallery.css`, `gallery.js` | Discoverability, layout, and wiring independent instruments together |
-| Art | `assets/`, `scripts/render-art.py` | Local image plates; Blender is required only to regenerate the assets |
-| Distribution | `package.json`, `index.js`, `index.d.ts` | Umbrella package and opt-in imports per component |
+The library is ten independently importable Web Components with no runtime dependencies. The gallery is a separate client: it lays out the scenes, loads components on demand, and routes the wheel’s explicit duration selection to the kiln. The npm artifact excludes source art tooling, gallery-only demo HTML, tests and work-in-progress renders.
 
 ```mermaid
 flowchart LR
-    P[Pointer, keyboard or touch] --> C[Native controls and dial drag]
-    C --> M[Pure model rules]
-    M --> S[Component state in memory]
-    S --> R[DOM, imagery and opt-in sound]
-    S --> E[Composed event]
-    E --> H[Host page integrations]
-    H --> D[Countdown or lap rail]
+  I[Native inputs or visible miniature props] --> M[Component state]
+  M --> A[Readout, validation and accessible events]
+  M --> V[Timed SVG layers or rendered pose plates]
+  M --> S[Optional user-activated sound]
+  A --> H[Host integration]
+  H --> M
 ```
 
-## Dial state machine
+## Ownership and boundaries
 
-Pointer motion is measured relative to the illustrated rotor axis. Consecutive angles are unwrapped before accumulating movement, so crossing the arithmetic boundary does not jump to a different stop. The same five-minute rounding is used by the drag and native range. Only one active pointer is accepted. Pointer capture keeps the drag active while moving outside the image. A canceled gesture restores the prior stop and emits no commit. On release the visual settle effect and status confirm the selected duration.
+| Layer | Responsibilities |
+|---|---|
+| `components/<id>/` | Custom element, types, original local art when needed, demos and component tests |
+| `components/shared/` | A small Shadow DOM base, value formatting, projection helpers and synthesized clicks |
+| `index.js` | Umbrella module for consumers who want all registrations |
+| `index.html`, `gallery.js` | Explicit component catalog and intersection-based module loading |
+| `scripts/stage.mjs` | Copy only public browser files and stamp their revision |
+| `scripts/verify.mjs` | Check separate folders, exact exports, package assets and byte budgets |
+
+No component imports another instrument. The app can route composed events at its boundary. For example, applying a range with the wheel prepares the kiln but does not start it. Inputs are validated/clamped in their component, and the state remains available whether the image loaded or reduced motion is on.
+
+## Scene transitions
+
+The kiln updates against a monotonic time source during a run. Pressing Pause saves the time remaining and freezes heat. At zero it releases the latch, swings the door, moves the piece, then emits completion. Reset cancels both its countdown and its post-countdown frame loop.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Ready
-    Ready --> Winding: primary pointer down
-    Winding --> Winding: angle crosses a five minute boundary
-    Winding --> Ready: input canceled
-    Winding --> Seated: release
-    Ready --> Seated: native input change
-    Seated --> Seated: Use interval / emit selected minutes
-    Seated --> Winding: new drag
+  [*] --> Cold
+  Cold --> Heating: Start from kiln or button
+  Heating --> Paused: Pause
+  Paused --> Heating: Resume
+  Heating --> Unlatching: Remaining time reaches zero
+  Unlatching --> FiringComplete: Door and trolley settle
+  FiringComplete --> Cold: Reset
+  Paused --> Cold: Reset
+  Heating --> Cold: Reset
 ```
 
-The packaged component swaps lightweight WebP illustrations at exact five-minute states, uses a short CSS seat animation, and synthesizes brief clicks after explicit opt-in. It does not replay or seek the film as a control. The media clip documents the intended choreography; it is not a runtime dependency.
-
-## Time sources and lifecycle
-
-Countdowns, deadlines, and ordered interval chains compare absolute target timestamps to the current wall clock; they do not subtract one on each browser interval. The stopwatch and repeating check-in use monotonic elapsed time. Browser timers only request a refresh. The chain advances against the previous scheduled end, so a late callback does not shift the entire schedule. The upper bound of twenty stages prevents unbounded catch-up.
-
-Disconnecting a component cancels its timer. Reconnecting a running stopwatch or countdown reconciles its stored targets. Checkpoint cadence instead ends when its element leaves the document. No global polling runs at gallery idle. The optional audio context follows browser user-activation rules.
-
-## Integration boundaries
-
-Components communicate via composed DOM events, not references to each other. The gallery chooses to route interval selection into Countdown and lap marks into Lap Rail. An integration can use those events for entirely different behavior. No private data should be forwarded from a composed event without the host application’s own design and consent.
-
-The release archive only contains reusable modules, declarations and dial images. The film, test infrastructure and gallery page are standalone artifacts. Deployment copies an explicit set of files instead of publishing the working tree.
+Other scenes follow their actual domain state. An exclusive selection rotates its sample into view, a checklist tracks independent pieces, and reordering changes the real sequence (not just the arrangement of decorative images). Readouts and controls remain the semantic fallback. Idle controls should not run continuous RAF loops. Rich art is not an excuse to load the entire collection on a phone.
