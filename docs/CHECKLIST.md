@@ -4,7 +4,7 @@ Source categories come from the portfolio repository checklist. This is a per-pr
 
 | Area | Included | Additional evidence before marking complete |
 |---|---|---|
-| README, imagery and orientation | README, gallery, captioned motion study, links, API and architecture diagrams | Open the hosted UI and verify its exact revision |
+| README, imagery and orientation | README, gallery, standalone scene demos, links, API and architecture diagrams | Open the hosted UI and verify its exact revision |
 | Community | Author, maintainers, contribution guide, code of conduct, support, issue forms, PR template and code owners | Confirm issue and PR queues on GitHub |
 | Licensing and provenance | MIT for original content, artwork derivation guide | Verify release archive includes License and original artwork |
 | Libraries and distribution | Umbrella ES modules, declarations, component subpaths, package lock and GitHub-only publish target | Offline artifact install and exact registry version |
