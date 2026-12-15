@@ -1,0 +1,10 @@
+# Celadon Detent UI
+
+> Original ceramic-and-brass browser components for time and attention.
+
+- [README](README.md): purpose, catalog, integration and distribution.
+- [API](docs/API.md): tags, module imports, events and methods.
+- [Architecture](docs/ARCHITECTURE.md): clocks, state, input and asset design.
+- [Accessibility](docs/ACCESSIBILITY.md): keyboard, touch, announcements and captions.
+- [Testing](docs/TESTING.md): verification boundaries and evidence.
+- [License](LICENSE): MIT license.
