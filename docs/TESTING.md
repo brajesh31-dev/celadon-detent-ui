@@ -1,18 +1,21 @@
-# Testing and verification
+# Test the scenes and the artifact
 
-Run `npm ci`, `npm test`, and `npm run check` from the root. The logic tests exercise input boundaries and duration helpers. The contract check counts registered controls in the gallery, measures the artwork payload and inspects the dry-packed install manifest. A passing archive inspection is not evidence that the hosted registry serves it.
+```sh
+npm ci
+npm test
+npm run check
+npx playwright install chromium
+npm run test:browser
+```
 
-## Browser evidence
+The unit suite covers each named module or model. The repository contract reads the actual catalog, counts the matching tags, checks every component has its own docs/demo/test and independent export, and inspects the packed artifact for runtime assets and local module dependencies. Production art has a per-scene and aggregate budget.
 
-Use both a desktop viewport and a narrow phone viewport. Confirm zero console errors and loaded image plates. Use a native keyboard input to select 35 minutes and press Use interval. The countdown should be 35:00 and should not already be running. Repeat using a wheel drag. Check lost capture restores the prior setting, and test the keyboard path with reduced motion and from a direct gallery visit.
+Browser verification runs the desktop and narrow gallery, checks that the off-screen date panel has not already loaded, fires the kiln from its visual latch using the keyboard, chooses a duration through the wheel and checks it reaches the kiln without starting it. It opens all ten standalone routes and detects uncaught errors and local failed requests. Each component folder describes additional checks: dragging or moving the queue by keyboard, exercising bounds, reversal, tap alternatives and reduced motion.
 
-Exercise independent scenarios: pause a countdown without losing remaining time; create a nonzero stopwatch lap; clear the rail; select overnight quiet hours; show a negative budget as over allocation; reject a deadline in the past; skip to a second chain stage; start and stop cadence. Browser tests should check accessible state instead of relying on text colors or animation durations.
+## Evidence to keep
 
-## Evidence levels
-
-- **Local**: exact tree passes tests and pack checks, including an offline install when testing the package artifact.
-- **Hosted**: relevant Actions and security checks pass on the same commit; Pages returns the intended build and all component assets.
-- **Released**: the tag references the verified commit, assets match checksums, and documented publication channels resolve the version.
-- **Unverified**: inaccessible or outstanding checks should be left open, not treated as a pass.
-
-Screenshots are design evidence only. Runtime behavior must be exercised separately. Report regressions using the appropriate issue template, and do not include secrets in CI logs or screenshots.
+- A verified local test is not a hosted workflow result.
+- Capture start, response and payoff for presentational inspection.
+- Reproduce package installation in a fresh, offline directory before using a registry.
+- Compare deployed revision and selected asset bytes to the tested commit.
+- Record native Dependabot, secret and CodeQL alert counts separately from npm audit and ClamAV.
