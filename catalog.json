@@ -1,0 +1,12 @@
+[
+  {"id":"countdown","title":"Last Firing","kind":"Countdown","scene":"The kiln heats as the clock runs down; at zero, its latch lifts and the fired tile rolls out.","class":"Countdown"},
+  {"id":"interval-dial","title":"Throwing Wheel","kind":"Interval dial","scene":"Turn the wheel to choose a duration and raise a clay form in measured steps.","class":"IntervalDial"},
+  {"id":"glaze-valve","title":"Glaze Valve","kind":"Switch","scene":"Open or close a brass valve to start or stop the glaze flow.","class":"GlazeValve"},
+  {"id":"glaze-samples","title":"Swatch Carousel","kind":"Single selection","scene":"Rotate the miniature carousel and bring a finish sample forward.","class":"GlazeSamples"},
+  {"id":"drying-rack","title":"Drying Rack","kind":"Range","scene":"Set the opening and closing hours between two independently movable rack stops.","class":"DryingRack"},
+  {"id":"tile-stack","title":"Tile Stack","kind":"Number stepper","scene":"Add or lift individual glazed tiles to adjust a batch count.","class":"TileStack"},
+  {"id":"inspection-bench","title":"Inspection Bench","kind":"Checklist","scene":"Inspect separate pieces and leave a record of the checks that are done.","class":"InspectionBench"},
+  {"id":"clay-press","title":"Clay Press","kind":"Progress","scene":"Progress drives a miniature press as it shapes and releases a tablet.","class":"ClayPress"},
+  {"id":"firing-queue","title":"Firing Queue","kind":"Reorderable list","scene":"Reorder upcoming pieces and see the order change on the kiln track.","class":"FiringQueue"},
+  {"id":"batch-ledger","title":"Batch Ledger","kind":"Date picker","scene":"Pick a firing date and see it appear on a maker’s record.","class":"BatchLedger"}
+]
