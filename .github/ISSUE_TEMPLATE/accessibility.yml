@@ -1,0 +1,17 @@
+name: Accessibility report
+description: Report a keyboard, touch, screen-reader, contrast, or motion barrier
+title: "[Accessibility]: "
+body:
+  - type: input
+    id: context
+    attributes:
+      label: Browser, input method and assistive technology
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Where you got stuck
+      description: Explain the control, focus location and expected result.
+    validations:
+      required: true
