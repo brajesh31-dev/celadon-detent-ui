@@ -1,105 +1,96 @@
-# Celadon Detent UI
+# Celadon Detent UI · The Potter’s Yard
 
-![A pale green ceramic interval dial with a brass scale, exposed ratchet teeth and steel spring, set to 35 minutes](assets/dial-035.webp)
+![Last Firing shows an open iron door, terracotta bricks and a green tile on a small tray](components/countdown/assets/kiln-22.webp)
 
-**Ten tactile Web Components for time and attention.** Turn the kiln-glazed dial, hear a series of optional clicks as the teeth move, and watch the brass catch seat into a five-minute stop. The other instruments cover focus sessions, stage sequences, deadlines, laps, quiet windows, and time budgets.
+**Ten useful controls, staged as miniature scenes in a pottery workshop.** The brick kiln completes a countdown. A throwing wheel changes a duration by shaping a taller piece. On the firing track, moving a ceramic piece changes the real queue. These are functioning Web Components, not animations in front of unused form fields.
 
-[Live gallery](https://brajesh31-dev.github.io/celadon-detent-ui/) · [Motion study](assets/motion-study.mp4) · [Component API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Accessibility](docs/ACCESSIBILITY.md)
+[Gallery](https://brajesh31-dev.github.io/celadon-detent-ui/) · [Component API](docs/API.md) · [Architecture](docs/ARCHITECTURE.md) · [Art and motion](docs/ART_AND_MOTION.md) · [Accessibility](docs/ACCESSIBILITY.md)
 
-`Web Components` · `JavaScript modules` · `Keyboard + touch` · `Reduced motion` · `No runtime dependencies` · `MIT`
+> Release status is independent of this source. Check the GitHub Release, package registry and deployed revision for availability.
 
 ## Contents
 
-1. [What makes it Celadon](#what-makes-it-celadon)
-2. [Instruments](#instruments)
-3. [Quick start](#quick-start)
-4. [Wire a real interaction](#wire-a-real-interaction)
-5. [Run the workshop locally](#run-the-workshop-locally)
-6. [Documentation](#documentation)
-7. [Distribution](#distribution)
-8. [Limits and license](#limits-and-license)
+1. [What makes the yard work](#what-makes-the-yard-work)
+2. [Ten instruments](#ten-instruments)
+3. [Try or install it](#try-or-install-it)
+4. [Use the wheel to set the kiln](#use-the-wheel-to-set-the-kiln)
+5. [Repository layout](#repository-layout)
+6. [Tests and release](#tests-and-release)
+7. [License and limits](#license-and-limits)
 
-## What makes it Celadon
+## What makes the yard work
 
-The flagship dial borrows its movement from an exposed mechanical detent. The index follows the glaze under your pointer; the toothed edge travels against the spring; release gives way to a short rebound and a distinct settled state. The screen does not need a shower of particles to tell you what happened. The hardware is the feedback.
+The same state drives artwork and input. At Last Firing’s zero, the exposed latch lifts before the iron door swings, then a carved tile rolls from the firebox. That sequence is the completion indicator. Each control has a different job, its own set, and a state change you can see. Native controls expose that same state without requiring art, animation, audio, or drag.
 
-The reference film is a rendered close-up. The interactive component uses the same original material artwork at twelve selectable positions in loaded and seated states, with discrete detent clicks, a settle animation, and a native range input. It deliberately does **not** run a live 3D engine in every gallery card. No artwork loads from a third-party CDN. The film never auto-plays and the gallery starts muted.
+The gallery loads modules as they approach the viewport. Rendered scenes use local WebP plates to avoid booting ten 3D renderers. The original illustrated scenes use layered SVG. Runtime assets do not depend on an external service. Sound, where available, is opt-in.
 
-## Instruments
+## Ten instruments
 
-| Instrument | Tag | Use it for |
+| Scene | Control type | Module |
 |---|---|---|
-| Interval Dial | `cd-interval-dial` | Set a duration from 5–60 minutes, then hand it to an app |
-| Countdown | `cd-countdown` | Run one timed session, with pause, resume and reset |
-| Focus Cycle | `cd-focus-cycle` | Set work and break lengths and explicitly switch phases |
-| Stopwatch | `cd-stopwatch` | Measure elapsed time without relying on interval ticks |
-| Lap Rail | `cd-lap-rail` | Record split and total times from a stopwatch or app |
-| Quiet Hours | `cd-quiet-hours` | Define a same-day or overnight quiet window |
-| Time Budget | `cd-time-budget` | Allocate minutes, undo allocations, and see overages |
-| Deadline | `cd-deadline` | Track a local calendar date and time |
-| Interval Chain | `cd-interval-chain` | Play an ordered list of timed stages with skip and stop |
-| Checkpoint | `cd-checkpoint` | Maintain repeating check-ins and emit a checkpoint event |
+| Last Firing | Countdown | [countdown](components/countdown/README.md) |
+| Throwing Wheel | Duration dial | [interval-dial](components/interval-dial/README.md) |
+| Glaze Valve | On/off switch | [glaze-valve](components/glaze-valve/README.md) |
+| Swatch Carousel | One of several choices | [glaze-samples](components/glaze-samples/README.md) |
+| Drying Rack | Two-ended time range | [drying-rack](components/drying-rack/README.md) |
+| Tile Stack | Numeric stepper | [tile-stack](components/tile-stack/README.md) |
+| Inspection Bench | Multiple selections | [inspection-bench](components/inspection-bench/README.md) |
+| Clay Press | Progress indicator | [clay-press](components/clay-press/README.md) |
+| Firing Queue | Reorderable list | [firing-queue](components/firing-queue/README.md) |
+| Batch Ledger | Date picker | [batch-ledger](components/batch-ledger/README.md) |
 
-## Quick start
-
-Use the gallery’s static files or install the umbrella distribution where available. The [installation guide](docs/INSTALL.md) covers registry setup and bundlers. The component files are standards-based ES modules, so an application can also serve them directly without a build step:
-
-```html
-<script type="module" src="/vendor/celadon/components/interval-dial.js"></script>
-<cd-interval-dial value="25"></cd-interval-dial>
-```
-
-Copy the `components/` directory together with the `assets/dial-*.webp` files. Keep their relative paths intact. Use an HTTP preview rather than opening the file directly with `file://`.
-
-## Wire a real interaction
-
-The dial has two distinct actions: release a selected stop, or press **Use interval** to hand it to another component. A selected interval never starts the receiving countdown automatically.
-
-```js
-import '@brajesh31-dev/celadon-detent-ui/interval-dial';
-import '@brajesh31-dev/celadon-detent-ui/countdown';
-
-const dial = document.querySelector('cd-interval-dial');
-const countdown = document.querySelector('cd-countdown');
-dial.addEventListener('celadon-interval', ({ detail: { minutes } }) => {
-  countdown.setMinutes(minutes);
-});
-```
-
-Use the [API guide](docs/API.md) for event payloads, state lifetimes and examples for quiet hours, budgets and lap splits.
-
-## Run the workshop locally
+## Try or install it
 
 ```sh
 npm ci
-npm test
-npm run check
 npm start
 ```
 
-Open `http://127.0.0.1:4173`. The server is for local development; publish only the curated static gallery on a production host. Local previews do not require a GitHub login, a database, or a registry token.
+Use Node 22 or newer and open the local address it prints. Every gallery card has a standalone demo link. The approved standalone kiln demo can also be opened directly as a self-contained HTML file. Other demos use local modules and should be opened over a web server. No account is needed to run the gallery. For direct browser use, npm-format archives, or GitHub Packages, use the [install guide](docs/INSTALL.md).
 
-## Documentation
+## Use the wheel to set the kiln
 
-| Guide | Covers |
-|---|---|
-| [Architecture](docs/ARCHITECTURE.md) | Input paths, clocks, event wiring, artwork, trust boundaries and diagrams |
-| [Component API](docs/API.md) | Tags, imports, events, outputs and constraints |
-| [Install](docs/INSTALL.md) | GitHub Packages, browser files and troubleshooting |
-| [Accessibility](docs/ACCESSIBILITY.md) | Keyboard paths, announcements, captions, touch and reduced motion |
-| [Testing](docs/TESTING.md) | What to verify locally and against the deployed revision |
-| [Art and motion](docs/ART_AND_MOTION.md) | Detent choreography, asset creation, audio, and gallery design |
-| [Privacy and limitations](docs/PRIVACY.md) | What stays local and what the timers are not designed to do |
-| [Release procedure](docs/RELEASING.md) | Evidence, archives, install verification and rollback |
-| [Contributing](CONTRIBUTING.md) | Review requirements, commands, and one-file commits |
-| [Support](SUPPORT.md) · [Security](SECURITY.md) | Where to request help or report a vulnerability privately |
+```html
+<script type="module" src="./components/countdown/index.js"></script>
+<script type="module" src="./components/interval-dial/index.js"></script>
+<cd-countdown></cd-countdown>
+<cd-interval-dial value="35"></cd-interval-dial>
+<script type="module">
+  const wheel = document.querySelector('cd-interval-dial');
+  const kiln = document.querySelector('cd-countdown');
+  wheel.addEventListener('celadon-interval', ({detail}) => kiln.setMinutes(detail.minutes));
+</script>
+```
 
-## Distribution
+The selected duration prepares the timer without starting it. The user still chooses when to fire. Importing just the wheel registers only the wheel. Importing the umbrella entry registers everything.
 
-The umbrella install is intended for GitHub Packages; component subpaths do not require separate package publications. GitHub Pages is the interactive gallery. When published, the GitHub Release can carry both browser-ready downloads and the npm-format archive. Public npm publishing is a separate owner step. Do not treat a source checkout as evidence that any registry version is available.
+## Repository layout
 
-## Limits and license
+```text
+components/<instrument>/
+  index.js              Implementation
+  index.d.ts            Type declaration
+  README.md             Usage and interaction notes
+  demo.html             Standalone demonstration
+  *.test.js             Focused verification
+  assets/               Original artwork, when stored separately
+components/shared/      Domain and browser utilities
+docs/                    Architecture, decisions, safety and release evidence
+```
 
-Celadon is designed for local, interactive use in modern browsers, not for background alarms, safety-critical scheduling, payroll, or guaranteed cross-device synchronization. A page may be frozen or suspended by its browser or operating system. On resume, the clocks reconcile against their sources when the browser allows them to execute. Nothing is synced.
+See the [file checklist](docs/CHECKLIST.md) and [component layout](docs/COMPONENT_LAYOUT.md) before introducing a new file category. Keep meaningful artwork and test files with their owners; share only the utilities that are actually reused.
 
-Copyright © 2026 Brajesh Kumar. Original code, documentation and artwork are available under the [MIT License](LICENSE). The optional rendered proof has its own provenance notes in [Art and motion](docs/ART_AND_MOTION.md).
+## Tests and release
+
+```sh
+npm test
+npm run check
+npx playwright install chromium
+npm run test:browser
+```
+
+See [Testing](docs/TESTING.md) for coverage and [Releasing](docs/RELEASING.md) for exact-commit requirements. GitHub Packages is the umbrella install; the ten import paths do not require separate packages. Public npm is the maintainer’s separate publication step. [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Private security reporting](SECURITY.md).
+
+## License and limits
+
+Copyright © 2026 Brajesh Kumar. [MIT license](LICENSE). Celadon runs locally in the page, with no account or telemetry. The time controls are not safety-critical alarms and are subject to browser suspension. See [Privacy](docs/PRIVACY.md) for data behavior and the [art guide](docs/ART_AND_MOTION.md) for provenance.
