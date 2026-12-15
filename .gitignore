@@ -11,3 +11,6 @@ track.json
 detent-track.json
 dist/
 release-site/
+proof-frames/
+components/interval-dial/assets/wheel/*.png
+components/*/art/.render/
