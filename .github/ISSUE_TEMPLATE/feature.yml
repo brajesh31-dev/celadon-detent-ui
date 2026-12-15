@@ -1,0 +1,16 @@
+name: Feature proposal
+description: Propose a reusable improvement for a real workflow
+title: "[Proposal]: "
+body:
+  - type: textarea
+    id: usecase
+    attributes:
+      label: What should someone be able to do?
+      description: Describe the task, existing limitation and what good behavior looks like.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Inputs and accessibility
+      description: Describe keyboard, pointer, mobile and reduced-motion behavior where applicable.
