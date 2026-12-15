@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Private security reporting
+    url: https://github.com/brajesh31-dev/celadon-detent-ui/security
+    about: Do not post suspected vulnerabilities publicly.
