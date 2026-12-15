@@ -1,86 +1,87 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Ten tactile Web Components for timers, focus sessions, laps, and planning. Designed by Brajesh Kumar.">
-  <meta name="theme-color" content="#211b20">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>Celadon Detent UI — Ceramic Instruments</title>
-  <link rel="stylesheet" href="./gallery.css">
-  <script type="module" src="./gallery.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Original interactive miniature pottery scenes, driven by ten working Web Components. By Brajesh Kumar.">
+<meta name="theme-color" content="#efe2c7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Celadon Detent · The Potter’s Yard</title>
+<link rel="stylesheet" href="./gallery.css">
+<script type="module" src="./gallery.js"></script>
 </head>
 <body>
-  <a class="skip" href="#instruments">Skip to instruments</a>
-  <header class="mast">
-    <div>
-      <p class="micro">CERAMIC INSTRUMENTS <span aria-hidden="true">/</span> SERIES 01</p>
-      <h1>Celadon Detent<span aria-hidden="true">.</span></h1>
-      <p class="subtitle">Ten tactile instruments for time and attention.</p>
-    </div>
-    <nav aria-label="Project">
-      <a href="#instruments">Instruments</a>
-      <a href="#motion">Motion study</a>
-      <a href="https://github.com/brajesh31-dev/celadon-detent-ui">Source &amp; docs ↗</a>
-    </nav>
-  </header>
-  <main id="instruments">
-    <div class="section-index"><span>01 / THE WORKBENCH</span><span>GLAZED CERAMIC &nbsp;·&nbsp; EXPOSED BRASS</span></div>
-    <article class="panel hero" aria-labelledby="dial-title">
-      <div class="panel-title"><span class="serial">01</span><div><h2 id="dial-title">Interval Dial</h2><p>Drag the rim or use the keyboard to set a five-minute stop.</p></div></div>
-      <cd-interval-dial id="dial" value="10"></cd-interval-dial>
-      <p class="footnote">Using the interval prepares the countdown below. It does not start it.</p>
+<a class="skip" href="#instruments">Skip to instruments</a>
+<header class="mast">
+ <div class="nameplate"><span>CELADON DETENT / THE POTTER’S YARD</span><span>BRAJESH KUMAR · SERIES 01</span></div>
+ <div class="mast-body"><h1>The Potter’s Yard<span>.</span></h1><p>Ten useful controls. Ten miniature scenes that change when you use them.</p></div>
+ <nav aria-label="Instrument index"><ul><li><a href="#countdown">Last Firing</a></li>
+<li><a href="#interval-dial">Throwing Wheel</a></li>
+<li><a href="#glaze-valve">Glaze Valve</a></li>
+<li><a href="#glaze-samples">Swatch Carousel</a></li>
+<li><a href="#drying-rack">Drying Rack</a></li>
+<li><a href="#tile-stack">Tile Stack</a></li>
+<li><a href="#inspection-bench">Inspection Bench</a></li>
+<li><a href="#clay-press">Clay Press</a></li>
+<li><a href="#firing-queue">Firing Queue</a></li>
+<li><a href="#batch-ledger">Batch Ledger</a></li></ul></nav>
+</header>
+<main id="instruments">
+ <div class="strip"><span>FIELD BOOK / 01–10</span><span>CLAY · ENAMEL · BRASS</span></div>
+ <div class="collection">
+    <article class="instrument feature" id="countdown" aria-labelledby="title-countdown">
+      <header class="instrument-title"><span class="index">01</span><div><h2 id="title-countdown">Last Firing</h2><p>The kiln heats as the clock runs down; at zero, its latch lifts and the fired tile rolls out.</p></div><span class="kind">Countdown</span></header>
+      <cd-countdown data-instrument="countdown"></cd-countdown>
+      <footer class="instrument-links"><a href="./components/countdown/demo.html">Standalone demo</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/tree/main/components/countdown">Docs and source</a></footer>
     </article>
-    <div class="section-index"><span>02 / TIME TOOLS</span><span>NO ACCOUNT OR TRACKING</span></div>
-    <section class="cabinet" aria-label="Nine more instruments">
-      <article class="panel" aria-labelledby="countdown-title">
-        <div class="panel-title"><span class="serial">02</span><div><h2 id="countdown-title">Countdown</h2><p>A single session with pause and reset.</p></div></div>
-        <cd-countdown id="countdown"></cd-countdown>
-      </article>
-      <article class="panel" aria-labelledby="focus-title">
-        <div class="panel-title"><span class="serial">03</span><div><h2 id="focus-title">Focus Cycle</h2><p>Alternate work and rest when you’re ready.</p></div></div>
-        <cd-focus-cycle></cd-focus-cycle>
-      </article>
-      <article class="panel" aria-labelledby="stopwatch-title">
-        <div class="panel-title"><span class="serial">04</span><div><h2 id="stopwatch-title">Stopwatch</h2><p>Measure elapsed time and record laps.</p></div></div>
-        <cd-stopwatch id="stopwatch"></cd-stopwatch>
-      </article>
-      <article class="panel" aria-labelledby="lap-title">
-        <div class="panel-title"><span class="serial">05</span><div><h2 id="lap-title">Lap Rail</h2><p>Compare splits against total elapsed time.</p></div></div>
-        <cd-lap-rail id="laps"></cd-lap-rail>
-      </article>
-      <article class="panel" aria-labelledby="quiet-title">
-        <div class="panel-title"><span class="serial">06</span><div><h2 id="quiet-title">Quiet Hours</h2><p>Plan a window that can cross midnight.</p></div></div>
-        <cd-quiet-hours></cd-quiet-hours>
-      </article>
-      <article class="panel" aria-labelledby="budget-title">
-        <div class="panel-title"><span class="serial">07</span><div><h2 id="budget-title">Time Budget</h2><p>Allocate blocks and see how much time is left.</p></div></div>
-        <cd-time-budget></cd-time-budget>
-      </article>
-      <article class="panel" aria-labelledby="deadline-title">
-        <div class="panel-title"><span class="serial">08</span><div><h2 id="deadline-title">Deadline</h2><p>Count down to a local date and time.</p></div></div>
-        <cd-deadline></cd-deadline>
-      </article>
-      <article class="panel" aria-labelledby="chain-title">
-        <div class="panel-title"><span class="serial">09</span><div><h2 id="chain-title">Interval Chain</h2><p>Run multiple timed stages in order.</p></div></div>
-        <cd-interval-chain></cd-interval-chain>
-      </article>
-      <article class="panel" aria-labelledby="checkpoint-title">
-        <div class="panel-title"><span class="serial">10</span><div><h2 id="checkpoint-title">Checkpoint</h2><p>Keep a regular check-in cadence.</p></div></div>
-        <cd-checkpoint></cd-checkpoint>
-      </article>
-    </section>
-    <section id="motion" aria-labelledby="motion-title" class="study">
-      <div><p class="micro">03 / MOTION STUDY</p><h2 id="motion-title">The catch is the cue.</h2><p>Watch the wheel overshoot a stop, the loaded spring rebound, and the brass catch seat. The film is optional and never autoplays.</p>
-        <p><a href="./assets/motion-study.mp4">Open the motion study video</a></p>
-        <p class="footnote">Sound cue: light clicks while turning, then one deeper click when the dial seats.</p>
-      </div>
-      <video controls preload="none" poster="./assets/dial-035.webp" playsinline aria-label="Interval Dial motion study">
-        <source src="./assets/motion-study.mp4" type="video/mp4"><track kind="captions" src="./assets/motion-captions.vtt" srclang="en" label="English">
-      </video>
-    </section>
-  </main>
-  <footer><span>Celadon Detent UI · Brajesh Kumar</span><a href="./LICENSE">MIT license</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/issues">Report a problem ↗</a></footer>
-  <noscript><p>The controls require JavaScript. The motion study and documentation are available without it.</p></noscript>
+    <article class="instrument " id="interval-dial" aria-labelledby="title-interval-dial">
+      <header class="instrument-title"><span class="index">02</span><div><h2 id="title-interval-dial">Throwing Wheel</h2><p>Turn the wheel to choose a duration and raise a clay form in measured steps.</p></div><span class="kind">Interval dial</span></header>
+      <cd-interval-dial data-instrument="interval-dial"></cd-interval-dial>
+      <footer class="instrument-links"><a href="./components/interval-dial/demo.html">Standalone demo</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/tree/main/components/interval-dial">Docs and source</a></footer>
+    </article>
+    <article class="instrument " id="glaze-valve" aria-labelledby="title-glaze-valve">
+      <header class="instrument-title"><span class="index">03</span><div><h2 id="title-glaze-valve">Glaze Valve</h2><p>Open or close a brass valve to start or stop the glaze flow.</p></div><span class="kind">Switch</span></header>
+      <cd-glaze-valve data-instrument="glaze-valve"></cd-glaze-valve>
+      <footer class="instrument-links"><a href="./components/glaze-valve/demo.html">Standalone demo</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/tree/main/components/glaze-valve">Docs and source</a></footer>
+    </article>
+    <article class="instrument " id="glaze-samples" aria-labelledby="title-glaze-samples">
+      <header class="instrument-title"><span class="index">04</span><div><h2 id="title-glaze-samples">Swatch Carousel</h2><p>Rotate the miniature carousel and bring a finish sample forward.</p></div><span class="kind">Single selection</span></header>
+      <cd-glaze-samples data-instrument="glaze-samples"></cd-glaze-samples>
+      <footer class="instrument-links"><a href="./components/glaze-samples/demo.html">Standalone demo</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/tree/main/components/glaze-samples">Docs and source</a></footer>
+    </article>
+    <article class="instrument " id="drying-rack" aria-labelledby="title-drying-rack">
+      <header class="instrument-title"><span class="index">05</span><div><h2 id="title-drying-rack">Drying Rack</h2><p>Set the opening and closing hours between two independently movable rack stops.</p></div><span class="kind">Range</span></header>
+      <cd-drying-rack data-instrument="drying-rack"></cd-drying-rack>
+      <footer class="instrument-links"><a href="./components/drying-rack/demo.html">Standalone demo</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/tree/main/components/drying-rack">Docs and source</a></footer>
+    </article>
+    <article class="instrument " id="tile-stack" aria-labelledby="title-tile-stack">
+      <header class="instrument-title"><span class="index">06</span><div><h2 id="title-tile-stack">Tile Stack</h2><p>Add or lift individual glazed tiles to adjust a batch count.</p></div><span class="kind">Number stepper</span></header>
+      <cd-tile-stack data-instrument="tile-stack"></cd-tile-stack>
+      <footer class="instrument-links"><a href="./components/tile-stack/demo.html">Standalone demo</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/tree/main/components/tile-stack">Docs and source</a></footer>
+    </article>
+    <article class="instrument " id="inspection-bench" aria-labelledby="title-inspection-bench">
+      <header class="instrument-title"><span class="index">07</span><div><h2 id="title-inspection-bench">Inspection Bench</h2><p>Inspect separate pieces and leave a record of the checks that are done.</p></div><span class="kind">Checklist</span></header>
+      <cd-inspection-bench data-instrument="inspection-bench"></cd-inspection-bench>
+      <footer class="instrument-links"><a href="./components/inspection-bench/demo.html">Standalone demo</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/tree/main/components/inspection-bench">Docs and source</a></footer>
+    </article>
+    <article class="instrument " id="clay-press" aria-labelledby="title-clay-press">
+      <header class="instrument-title"><span class="index">08</span><div><h2 id="title-clay-press">Clay Press</h2><p>Progress drives a miniature press as it shapes and releases a tablet.</p></div><span class="kind">Progress</span></header>
+      <cd-clay-press data-instrument="clay-press"></cd-clay-press>
+      <footer class="instrument-links"><a href="./components/clay-press/demo.html">Standalone demo</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/tree/main/components/clay-press">Docs and source</a></footer>
+    </article>
+    <article class="instrument " id="firing-queue" aria-labelledby="title-firing-queue">
+      <header class="instrument-title"><span class="index">09</span><div><h2 id="title-firing-queue">Firing Queue</h2><p>Reorder upcoming pieces and see the order change on the kiln track.</p></div><span class="kind">Reorderable list</span></header>
+      <cd-firing-queue data-instrument="firing-queue"></cd-firing-queue>
+      <footer class="instrument-links"><a href="./components/firing-queue/demo.html">Standalone demo</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/tree/main/components/firing-queue">Docs and source</a></footer>
+    </article>
+    <article class="instrument " id="batch-ledger" aria-labelledby="title-batch-ledger">
+      <header class="instrument-title"><span class="index">10</span><div><h2 id="title-batch-ledger">Batch Ledger</h2><p>Pick a firing date and see it appear on a maker’s record.</p></div><span class="kind">Date picker</span></header>
+      <cd-batch-ledger data-instrument="batch-ledger"></cd-batch-ledger>
+      <footer class="instrument-links"><a href="./components/batch-ledger/demo.html">Standalone demo</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/tree/main/components/batch-ledger">Docs and source</a></footer>
+    </article>
+ </div>
+ <section class="endnote"><h2>At your own pace.</h2><p>All scenes work with a keyboard. Sound is off by default, and reduced motion preserves every result without the longer transitions. A scene loads when you get close to it, not all at once.</p></section>
+</main>
+<footer class="colophon"><span>Celadon Detent UI · Brajesh Kumar</span><a href="https://github.com/brajesh31-dev/celadon-detent-ui">Source</a><a href="./LICENSE">MIT license</a></footer>
+<noscript><p>Enable JavaScript for the interactive exhibits. The individual demo links remain available above.</p></noscript>
 </body>
 </html>
