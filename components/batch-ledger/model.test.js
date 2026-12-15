@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {readDate,boundedDate} from './model.js';
+test('date reader uses civil days without timezone conversion',()=>{assert.deepEqual(readDate('2024-02-29'),{year:2024,month:2,day:29,mark:'29 FEB',yearLabel:'2024'});assert.equal(readDate('1900-02-29'),null);assert.equal(readDate('2026-04-31'),null);assert.equal(readDate('2026-13-01'),null);assert.equal(readDate('2026-2-01'),null);});
+test('min and max dates are inclusive and invalid values rejected',()=>{assert.equal(boundedDate('2026-12-16','2026-12-16','2027-01-01'),true);assert.equal(boundedDate('2027-01-01','2026-12-16','2027-01-01'),true);assert.equal(boundedDate('2027-01-02','2026-12-16','2027-01-01'),false);assert.equal(boundedDate('0000-01-01'),false);});
+test('an isolated import registers batch ledger alone',async()=>{globalThis.HTMLElement=class{};const reg=new Map();globalThis.customElements={get:name=>reg.get(name),define:(name,klass)=>reg.set(name,klass)};const {BatchLedger}=await import('./index.js');assert.deepEqual([...reg], [['cd-batch-ledger',BatchLedger]]);});
