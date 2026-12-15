@@ -1,12 +1,11 @@
-import {cp,mkdir,writeFile,readdir} from 'node:fs/promises';
+import {cp,mkdir,writeFile,rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
 const dest=resolve(process.argv[2]??'dist');
-if(!['dist','release-site'].includes(dest.split('/').at(-1)))throw Error('Use dist or release-site for staging');
+if(![resolve('dist'),resolve('release-site')].includes(dest))throw Error('Use dist or release-site for staging');
+await rm(dest,{recursive:true,force:true});
 await mkdir(dest,{recursive:true});
-for(const name of ['index.html','gallery.css','gallery.js','index.js','LICENSE','llms.txt'])await cp(name,dest+'/'+name);
-await cp('components',dest+'/components',{recursive:true});
-await mkdir(dest+'/assets',{recursive:true});
-for(const name of await readdir('assets'))if(/^(dial-(?:load-)?\d{3}\.webp|motion-study\.mp4|motion-captions\.vtt)$/.test(name))await cp('assets/'+name,dest+'/assets/'+name);
+for(const name of ['index.html','gallery.css','gallery.js','index.js','LICENSE','llms.txt','catalog.json'])await cp(name,dest+'/'+name);
+await cp('components',dest+'/components',{recursive:true,filter:f=>!f.endsWith('.test.js')&&!f.endsWith('.d.ts')&&!f.endsWith('.py')&&!f.includes('/art/')&&!f.endsWith('/art')});
 const ref=process.env.GITHUB_SHA;
 if(ref&&!/^[0-9a-f]{40}$/.test(ref))throw Error('Invalid build revision');
 await writeFile(dest+'/revision.txt',(ref??'local')+'\n');
