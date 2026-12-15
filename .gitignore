@@ -1,0 +1,13 @@
+node_modules/
+coverage/
+test-results/
+playwright-report/
+*.tgz
+*.tmp
+.env
+.env.*
+detents/
+track.json
+detent-track.json
+dist/
+release-site/
