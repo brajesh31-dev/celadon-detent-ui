@@ -1,25 +1,19 @@
-# Accessibility and input behavior
+# Accessibility and alternative interactions
 
-The gallery contains native buttons, a native range input, similarly labeled time fields, an optional video, and no autoplay. The primary visual dial is supplementary to its native input; it is hidden from assistive technology so users hear one control, not two competing widgets. The native range exposes minutes through `aria-valuetext` and remains available even if art fails.
+The artwork and semantic controls share state. Artwork does not replace input semantics: a switch is a native checkbox path, a selection uses native radios, and supported scenes also expose an illustrated click surface. Labels and live results report the true setting without requiring color, animation or sound.
 
-## Input and announcements
+| Interaction | Keyboard or non-drag alternative |
+|---|---|
+| Fire the kiln | Focus the illustrated latch or the plain Fire button, then press Enter. Pause and Reset are available during a firing. |
+| Throwing wheel | Focus the range and use arrows, Home, or End. Use duration sends the value to the gallery’s countdown without starting it. |
+| Glaze valve and swatches | Space for the valve; arrow keys for the radio group. |
+| Drying Rack | Tab to each endpoint, then move it independently using native range keys. |
+| Tile Stack | Use the labeled increment/decrement buttons with Space or Enter. |
+| Inspection Bench | Tab to each independent checklist item. The same done state is reported textually. |
+| Clay Press | Use the range or Run press; the progress readout mirrors the scene. |
+| Firing Queue | Select a piece and use the Move buttons or supported queue arrow keys without dragging. |
+| Batch Ledger | Use the native date field and standard date picker with visible label and validity rules. |
 
-| Interaction | Pointer or touch | Keyboard and assistive technology |
-|---|---|---|
-| Dial selection | Capture the rim, turn, release; cancellation restores the initial value | Tab to the duration range and use arrow keys. Home and End select the ends of the range |
-| Apply duration | Activate Use interval | Press Space or Enter on Use interval. Countdown is prepared but not started |
-| Countdown | Start, pause, reset | Same native button sequence; completion is announced once |
-| Quiet window | Use time inputs and Apply window | Time inputs expose native field semantics; invalid ranges are announced |
-| Preview video | Play optionally | Tab to the video controls; use the English captions or the visible sound cue text |
+Reduced motion moves to the equivalent settled scene without the long release sequence or significant camera motion. No sound is needed to act on a result. Live regions are used for useful state changes rather than every animation frame or stopwatch tick.
 
-Readouts that update every fraction of a second are deliberately not live regions. Validation, applied settings, completed timers and checkpoint transitions can be announced politely. No color alone carries a selection or completion state. The optional sound starts off and the gallery does not demand audio permission on load.
-
-## Checks before shipping
-
-1. At 390 CSS pixels, verify each control is fully reachable and no horizontal page scroll is introduced.
-2. Hide images or block their requests; use the range and apply a duration successfully.
-3. Enable reduced motion at the OS or browser level: the dial still reaches the same selected state, without the animated lock pulse.
-4. Use Tab, Shift+Tab, standard native slider keys and the skip link. The browser’s focus indicator must remain visible.
-5. Use a screen reader for live announcements, component labels, link purpose and the video’s text alternative. Automated tests do not replace this product check.
-
-This is an implementation and verification guide, not a blanket conformance claim. Report the browser and assistive technology combination as well as the actual and expected behavior.
+Before publishing, test at a narrow viewport and with browser zoom, check focus rings, keyboard-only completion, touch targets and the no-motion path. Test with a screen reader separately; a green automated task is not a conformance claim.
