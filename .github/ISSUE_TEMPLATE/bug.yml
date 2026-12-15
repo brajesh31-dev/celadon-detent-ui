@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a problem that can be reproduced
+title: "[Bug]: "
+body:
+  - type: input
+    id: instrument
+    attributes:
+      label: Instrument and browser
+      placeholder: Interval Dial, Firefox, phone viewport
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include input method, motion preference, and sound setting where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected and actual outcomes
+    validations:
+      required: true
