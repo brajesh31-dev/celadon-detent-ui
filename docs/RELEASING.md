@@ -3,7 +3,7 @@
 Before claiming completion, review issues and pull requests, dependency review, Actions, code scanning and secret/malware scanning. Record the status on the exact commit you intend to tag. If a check has not run or you cannot access the native results, record it as outstanding. Do not clear issues by closing legitimate unresolved reports or remove a branch containing unique work.
 
 1. Confirm the package version, changelog and clean default branch.
-2. Run local tests, browser smoke checks and offline package verification. Check the curated static gallery includes the images and optional captions.
+2. Run local tests, browser smoke checks and offline package verification. Check the curated static gallery includes the scene images and standalone demos.
 3. Confirm Pages is enabled with the intended GitHub Actions source and verify assets on the live URL. See [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 4. Verify all required hosted gates on the exact candidate. Check there are no open issues or PRs relevant to release and no unreviewed security alerts.
 5. Create a new immutable GitHub Release tag. Build a browser ZIP, an umbrella archive and artifact checksums. Unpack into a fresh directory and verify the install and a browser route before uploading.
