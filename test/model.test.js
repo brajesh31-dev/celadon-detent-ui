@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {remaining,mmss,detent,quietWindow,splitLap,budget,parseDurationList,signedTurn,clockMinutes} from '../components/model.js';
+test('detents round to five and clamp at both limits',()=>{for(const [i,v] of [[-200,5],[1,5],[17,15],[18,20],[61,60]])assert.equal(detent(i),v);});
+test('dial motion crosses the angular boundary without a jump',()=>{assert.equal(signedTurn(179,-179),2);assert.equal(signedTurn(-179,179),-2);});
+test('remaining time handles elapsed, paused, and fractional seconds',()=>{assert.equal(remaining(4001,3000),2);assert.equal(remaining(2999,3000),0);assert.equal(remaining(null,1),0);});
+test('display preserves minutes beyond one hour',()=>{assert.equal(mmss(3730),'62:10');assert.equal(mmss(-30),'00:00');});
+test('quiet hours depend on clock time not date',()=>{assert.deepEqual(quietWindow('22:00','07:00'),{duration:540,overnight:true});assert.deepEqual(quietWindow('09:15','10:30'),{duration:75,overnight:false});});
+test('reject missing, equal, invalid hours or minutes',()=>{assert.equal(quietWindow('25:00','07:00'),null);assert.equal(quietWindow('08:00','08:00'),null);assert.equal(clockMinutes('08:65'),null);assert.equal(clockMinutes(null),null);});
+test('lap split cannot go backward',()=>{assert.deepEqual(splitLap(2250,[{total:1000}]),{total:2250,split:1250});assert.deepEqual(splitLap(900,[{total:1000}]),{total:1000,split:0});});
+test('budget distinguishes free from overallocated',()=>{assert.equal(budget(30,[5,12]),13);assert.equal(budget(30,[25,20,Infinity,-5]),-15);});
+test('sequence parsing bounds inputs and count',()=>{assert.deepEqual(parseDurationList('3, 5 2, -1, 0, 121, 1.5, bad'),[3,5,2]);assert.equal(parseDurationList(Array(25).fill('1').join(',')).length,20);});
