@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Ten tactile Web Components for timers, focus sessions, laps, and planning. Designed by Brajesh Kumar.">
+  <meta name="theme-color" content="#211b20">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Celadon Detent UI — Ceramic Instruments</title>
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="module" src="./gallery.js"></script>
+</head>
+<body>
+  <a class="skip" href="#instruments">Skip to instruments</a>
+  <header class="mast">
+    <div>
+      <p class="micro">CERAMIC INSTRUMENTS <span aria-hidden="true">/</span> SERIES 01</p>
+      <h1>Celadon Detent<span aria-hidden="true">.</span></h1>
+      <p class="subtitle">Ten tactile instruments for time and attention.</p>
+    </div>
+    <nav aria-label="Project">
+      <a href="#instruments">Instruments</a>
+      <a href="#motion">Motion study</a>
+      <a href="https://github.com/brajesh31-dev/celadon-detent-ui">Source &amp; docs ↗</a>
+    </nav>
+  </header>
+  <main id="instruments">
+    <div class="section-index"><span>01 / THE WORKBENCH</span><span>GLAZED CERAMIC &nbsp;·&nbsp; EXPOSED BRASS</span></div>
+    <article class="panel hero" aria-labelledby="dial-title">
+      <div class="panel-title"><span class="serial">01</span><div><h2 id="dial-title">Interval Dial</h2><p>Drag the rim or use the keyboard to set a five-minute stop.</p></div></div>
+      <cd-interval-dial id="dial" value="10"></cd-interval-dial>
+      <p class="footnote">Using the interval prepares the countdown below. It does not start it.</p>
+    </article>
+    <div class="section-index"><span>02 / TIME TOOLS</span><span>NO ACCOUNT OR TRACKING</span></div>
+    <section class="cabinet" aria-label="Nine more instruments">
+      <article class="panel" aria-labelledby="countdown-title">
+        <div class="panel-title"><span class="serial">02</span><div><h2 id="countdown-title">Countdown</h2><p>A single session with pause and reset.</p></div></div>
+        <cd-countdown id="countdown"></cd-countdown>
+      </article>
+      <article class="panel" aria-labelledby="focus-title">
+        <div class="panel-title"><span class="serial">03</span><div><h2 id="focus-title">Focus Cycle</h2><p>Alternate work and rest when you’re ready.</p></div></div>
+        <cd-focus-cycle></cd-focus-cycle>
+      </article>
+      <article class="panel" aria-labelledby="stopwatch-title">
+        <div class="panel-title"><span class="serial">04</span><div><h2 id="stopwatch-title">Stopwatch</h2><p>Measure elapsed time and record laps.</p></div></div>
+        <cd-stopwatch id="stopwatch"></cd-stopwatch>
+      </article>
+      <article class="panel" aria-labelledby="lap-title">
+        <div class="panel-title"><span class="serial">05</span><div><h2 id="lap-title">Lap Rail</h2><p>Compare splits against total elapsed time.</p></div></div>
+        <cd-lap-rail id="laps"></cd-lap-rail>
+      </article>
+      <article class="panel" aria-labelledby="quiet-title">
+        <div class="panel-title"><span class="serial">06</span><div><h2 id="quiet-title">Quiet Hours</h2><p>Plan a window that can cross midnight.</p></div></div>
+        <cd-quiet-hours></cd-quiet-hours>
+      </article>
+      <article class="panel" aria-labelledby="budget-title">
+        <div class="panel-title"><span class="serial">07</span><div><h2 id="budget-title">Time Budget</h2><p>Allocate blocks and see how much time is left.</p></div></div>
+        <cd-time-budget></cd-time-budget>
+      </article>
+      <article class="panel" aria-labelledby="deadline-title">
+        <div class="panel-title"><span class="serial">08</span><div><h2 id="deadline-title">Deadline</h2><p>Count down to a local date and time.</p></div></div>
+        <cd-deadline></cd-deadline>
+      </article>
+      <article class="panel" aria-labelledby="chain-title">
+        <div class="panel-title"><span class="serial">09</span><div><h2 id="chain-title">Interval Chain</h2><p>Run multiple timed stages in order.</p></div></div>
+        <cd-interval-chain></cd-interval-chain>
+      </article>
+      <article class="panel" aria-labelledby="checkpoint-title">
+        <div class="panel-title"><span class="serial">10</span><div><h2 id="checkpoint-title">Checkpoint</h2><p>Keep a regular check-in cadence.</p></div></div>
+        <cd-checkpoint></cd-checkpoint>
+      </article>
+    </section>
+    <section id="motion" aria-labelledby="motion-title" class="study">
+      <div><p class="micro">03 / MOTION STUDY</p><h2 id="motion-title">The catch is the cue.</h2><p>Watch the wheel overshoot a stop, the loaded spring rebound, and the brass catch seat. The film is optional and never autoplays.</p>
+        <p><a href="./assets/motion-study.mp4">Open the motion study video</a></p>
+        <p class="footnote">Sound cue: light clicks while turning, then one deeper click when the dial seats.</p>
+      </div>
+      <video controls preload="none" poster="./assets/dial-035.webp" playsinline aria-label="Interval Dial motion study">
+        <source src="./assets/motion-study.mp4" type="video/mp4"><track kind="captions" src="./assets/motion-captions.vtt" srclang="en" label="English">
+      </video>
+    </section>
+  </main>
+  <footer><span>Celadon Detent UI · Brajesh Kumar</span><a href="./LICENSE">MIT license</a><a href="https://github.com/brajesh31-dev/celadon-detent-ui/issues">Report a problem ↗</a></footer>
+  <noscript><p>The controls require JavaScript. The motion study and documentation are available without it.</p></noscript>
+</body>
+</html>
