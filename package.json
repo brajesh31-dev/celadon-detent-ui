@@ -1,7 +1,7 @@
 {
   "name": "@brajesh31-dev/celadon-detent-ui",
   "version": "1.0.0",
-  "description": "Ceramic-and-brass web components for working with time",
+  "description": "Original ceramic workshop scenes for ten working Web Components",
   "type": "module",
   "license": "MIT",
   "author": "Brajesh Kumar",
@@ -16,8 +16,15 @@
   "files": [
     "index.js",
     "index.d.ts",
-    "components",
-    "assets/dial-*.webp",
+    "components/*/index.js",
+    "components/*/index.d.ts",
+    "components/*/README.md",
+    "components/*/scene.js",
+    "components/*/model.js",
+    "components/shared/*.js",
+    "components/*/assets/**/*.webp",
+    "components/*/assets/**/*.svg",
+    "components/*/assets/**/*.png",
     "LICENSE",
     "README.md"
   ],
@@ -26,7 +33,46 @@
       "types": "./index.d.ts",
       "default": "./index.js"
     },
-    "./*": "./components/*.js"
+    "./countdown": {
+      "types": "./components/countdown/index.d.ts",
+      "default": "./components/countdown/index.js"
+    },
+    "./interval-dial": {
+      "types": "./components/interval-dial/index.d.ts",
+      "default": "./components/interval-dial/index.js"
+    },
+    "./glaze-valve": {
+      "types": "./components/glaze-valve/index.d.ts",
+      "default": "./components/glaze-valve/index.js"
+    },
+    "./glaze-samples": {
+      "types": "./components/glaze-samples/index.d.ts",
+      "default": "./components/glaze-samples/index.js"
+    },
+    "./drying-rack": {
+      "types": "./components/drying-rack/index.d.ts",
+      "default": "./components/drying-rack/index.js"
+    },
+    "./tile-stack": {
+      "types": "./components/tile-stack/index.d.ts",
+      "default": "./components/tile-stack/index.js"
+    },
+    "./inspection-bench": {
+      "types": "./components/inspection-bench/index.d.ts",
+      "default": "./components/inspection-bench/index.js"
+    },
+    "./clay-press": {
+      "types": "./components/clay-press/index.d.ts",
+      "default": "./components/clay-press/index.js"
+    },
+    "./firing-queue": {
+      "types": "./components/firing-queue/index.d.ts",
+      "default": "./components/firing-queue/index.js"
+    },
+    "./batch-ledger": {
+      "types": "./components/batch-ledger/index.d.ts",
+      "default": "./components/batch-ledger/index.js"
+    }
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
