@@ -1,0 +1,10 @@
+export class IntervalDial extends HTMLElement {value:number;setValue(value:number):void;seat():void}
+export class Countdown extends HTMLElement {setMinutes(minutes:number):void}
+export class FocusCycle extends HTMLElement {}
+export class Stopwatch extends HTMLElement {elapsed():number}
+export class LapRail extends HTMLElement {lap(milliseconds:number):void;clear():void}
+export class QuietHours extends HTMLElement {}
+export class TimeBudget extends HTMLElement {}
+export class Deadline extends HTMLElement {}
+export class IntervalChain extends HTMLElement {}
+export class Checkpoint extends HTMLElement {}
