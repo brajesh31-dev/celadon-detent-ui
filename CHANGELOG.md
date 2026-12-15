@@ -1,10 +1,12 @@
 # Changelog
 
-## 1.0.0
+## 1.0.0 candidate
 
-- Added ten custom elements for timing, focus sessions, laps, quiet hours, budgets, deadlines, interval chains and repeating checkpoints.
-- Added the ceramic interval dial, twelve original stops with loaded and seated plates, native range input, optional clicks and a brief mechanical settle effect.
-- Added the static gallery and optional captioned motion study.
-- Added the module API, type declarations, curated umbrella archive, documentation, templates, test suite and release checks.
+- Ten reusable Web Components in independent component folders and subpath exports.
+- Last Firing, the latch-driven kiln countdown, and Throwing Wheel, the duration dial that raises a vessel as time is added.
+- Glaze Valve and Swatch Carousel for toggle and exclusive selection; Drying Rack, Tile Stack and Inspection Bench for range, counting and multiselect.
+- Clay Press, Firing Queue and Batch Ledger for progress, ordering and date selection.
+- Viewport-based gallery loading, local artwork, optional sound, touch and keyboard interactions, and reduced motion alternatives.
+- Separate browser gallery and umbrella install artifacts, reproducible art sources, and production verification docs.
 
-This file records the intended contents of the version; look at the tagged GitHub Release and registry independently for availability.
+This entry describes source contents. It is not a claim that a release tag or registry version has been published.
