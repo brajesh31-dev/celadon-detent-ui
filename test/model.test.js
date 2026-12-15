@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {remaining,mmss,detent,quietWindow,splitLap,budget,parseDurationList,signedTurn,clockMinutes} from '../components/model.js';
+import {remaining,mmss,detent,quietWindow,splitLap,budget,parseDurationList,signedTurn,clockMinutes} from '../components/shared/model.js';
 test('detents round to five and clamp at both limits',()=>{for(const [i,v] of [[-200,5],[1,5],[17,15],[18,20],[61,60]])assert.equal(detent(i),v);});
 test('dial motion crosses the angular boundary without a jump',()=>{assert.equal(signedTurn(179,-179),2);assert.equal(signedTurn(-179,179),-2);});
 test('remaining time handles elapsed, paused, and fractional seconds',()=>{assert.equal(remaining(4001,3000),2);assert.equal(remaining(2999,3000),0);assert.equal(remaining(null,1),0);});
