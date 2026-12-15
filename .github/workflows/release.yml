@@ -6,6 +6,10 @@ on:
         description: Exact main SHA checked for Actions, Pages, issues, PRs, and native alert panels
         required: true
         type: string
+      recover_version:
+        description: Existing release version to retry on GitHub Packages only (leave blank for a new release)
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -13,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && inputs.recover_version == ''
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -65,7 +69,7 @@ jobs:
       - name: Publish GitHub Release and GitHub Packages only
         run: |
           name="@brajesh31-dev/celadon-detent-ui"
-          tarball="artifacts/brajesh31-dev-celadon-detent-ui-$RELEASE_VERSION.tgz"
+          tarball="./artifacts/brajesh31-dev-celadon-detent-ui-$RELEASE_VERSION.tgz"
           if ! gh release view "v$RELEASE_VERSION" >/dev/null 2>&1; then
             gh release create "v$RELEASE_VERSION" artifacts/* --target "$VERIFIED_REF" --title "Celadon Detent UI v$RELEASE_VERSION" --generate-notes
           else
@@ -91,3 +95,57 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           NODE_AUTH_TOKEN: ${{ github.token }}
           VERIFIED_REF: ${{ inputs.verified_sha }}
+
+  recover-package:
+    if: github.ref == 'refs/heads/main' && inputs.recover_version != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .node-version
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+      - name: Verify existing release and publish its exact tarball
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          VERIFIED_REF: ${{ inputs.verified_sha }}
+          VERSION: ${{ inputs.recover_version }}
+        run: |
+          [[ "$VERIFIED_REF" =~ ^[0-9a-f]{40}$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          tag="v$VERSION"
+          registry=https://npm.pkg.github.com
+          name="@brajesh31-dev/celadon-detent-ui"
+          file="brajesh31-dev-celadon-detent-ui-$VERSION.tgz"
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" --jq .object.sha)" == "$VERIFIED_REF" ]]
+          for w in quality.yml security.yml codeql.yml; do
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w/runs?head_sha=$VERIFIED_REF&branch=main&per_page=5" --jq '.workflow_runs[0].conclusion')" == success ]]
+          done
+          [[ "$(gh release view "$tag" --json isDraft,isPrerelease --jq '.isDraft or .isPrerelease')" == false ]]
+          mkdir existing
+          gh release download "$tag" --pattern "$file" --pattern SHA256SUMS.txt --dir existing
+          grep -F "  $file" existing/SHA256SUMS.txt > existing/umbrella.sha256
+          (cd existing && [[ "$(wc -l < umbrella.sha256)" == 1 ]] && sha256sum -c umbrella.sha256)
+          tar -xOzf "./existing/$file" package/package.json | jq -e --arg name "$name" --arg version "$VERSION" '.name == $name and .version == $version' >/dev/null
+          if npm view "$name@$VERSION" version --registry="$registry" > existing-version.txt 2> registry-error.txt; then
+            grep -Fxq "$VERSION" existing-version.txt
+          else
+            grep -q 'E404' registry-error.txt || { cat registry-error.txt >&2; exit 1; }
+            npm publish "./existing/$file" --registry="$registry"
+          fi
+          for attempt in 1 2 3 4 5; do
+            actual="$(npm view "$name@$VERSION" version --registry="$registry" 2>/dev/null || true)"
+            if [[ "$actual" == "$VERSION" ]]; then break; fi
+            sleep 5
+          done
+          [[ "$actual" == "$VERSION" ]]
+          expected="sha512-$(openssl dgst -sha512 -binary "./existing/$file" | base64 -w0)"
+          [[ "$(npm view "$name@$VERSION" dist.integrity --registry="$registry")" == "$expected" ]]
