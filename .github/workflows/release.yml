@@ -60,7 +60,7 @@ jobs:
           echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
           (cd release-site && find . -exec touch -t 202601010000 {} + && find . -type f -print | LC_ALL=C sort | zip -Xq "../artifacts/celadon-detent-ui-$version-browser.zip" -@)
           tar -tzf "artifacts/brajesh31-dev-celadon-detent-ui-$version.tgz" > manifest.txt
-          grep -Fxq package/assets/dial-035.webp manifest.txt
+          grep -Fxq package/components/interval-dial/assets/wheel/dial-35.webp manifest.txt
           (cd artifacts && sha256sum -- *.tgz *.zip > SHA256SUMS.txt)
       - name: Publish GitHub Release and GitHub Packages only
         run: |
