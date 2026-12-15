@@ -1,0 +1,43 @@
+{
+  "name": "@brajesh31-dev/celadon-detent-ui",
+  "version": "1.0.0",
+  "description": "Ceramic-and-brass web components for working with time",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brajesh31-dev/celadon-detent-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/celadon-detent-ui/",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "components",
+    "assets/dial-*.webp",
+    "LICENSE",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./*": "./components/*.js"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node scripts/serve.mjs",
+    "check": "node scripts/verify.mjs",
+    "test:browser": "node scripts/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
